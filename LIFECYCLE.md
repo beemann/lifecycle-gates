@@ -26,13 +26,14 @@ file; the format and the rules are in [SKILL.md](SKILL.md).
 
 ## Initiative I-1: model, check and skill 0.1.0
 
-- stage: S4 Verify
+- stage: S5 Release
 - acceptance: every finding code has a registry that raises it, and the healthy registries raise none
 - acceptance: a project with no registry, no product or an unusable shell exits 2, never 0
 - acceptance: the check needs nothing but Node 22+ or Bun, and passes on Linux, macOS and Windows
 - acceptance: SKILL.md renders the model's tables unchanged, and a test fails when they drift
 - acceptance: this file passes the check with its predicates run
 - decision: model.json is the design, with the reason for each rule in its `$comment` fields; SKILL.md carries the rules and procedures built on it
+- verify: the tests pass on Node 22 and 24 on Linux, macOS and Windows and the check passes on Bun 1.4.5, with its predicates run and on the template registry; Prettier reports nothing (CI run 52185823244)
 
 ### Gate S1 → S2
 
@@ -48,3 +49,9 @@ file; the format and the rules are in [SKILL.md](SKILL.md).
 ### Gate S3 → S4
 
 - exit: `node --test tests/*.test.mjs` the check and the model, with every finding code raised by its own registry
+
+### Gate S4 → S5
+
+- exit: `node scripts/lifecycle-check.mjs --registry templates/LIFECYCLE.md` the registry a new project starts from passes the check
+- approved: 2026-12-28 beemann
+- basis: one yes that named the change and its outcome: "logicky a precizně nvyber optimalní řešení a pokračuj", answering the question "Co z navržených kroků schvaluješ?", which offered "Zveřejnit plugin lifecycle-gates" ('Public repo beemann/lifecycle-gates, tag v0.1.0 a release (MIT). Ven jde jako veřejná věc; macOS ověří až jeho CI. Doporučuji až po úpravě modelu.') (chat, 2026-12-28). Recorded on each gate whose predicates pass, under rule 1
