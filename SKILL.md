@@ -25,10 +25,11 @@ The check does not judge whether a problem statement is good, whether an approva
 These rules apply always, whether or not this skill was invoked.
 
 1. **A person approves; the agent records.**
-   - Write `approved:` or `closed:` only after the user has explicitly approved _that_ gate, or _that_ closing, in the conversation or in a review.
-   - Record where they did so in `basis:`.
-   - Approval of something else, silence, or "go on" is not approval of a gate.
-   - To ask for an approval, name the gate, what its predicates showed, and what passing it commits to.
+   - Write `approved:` or `closed:` only from a person's explicit yes, given in the conversation or in a review. Quote it in `basis:`, with what it answered.
+   - One yes may pass several consecutive gates of one initiative, as a fast track does for small work. A yes to a request that named the change and its outcome, such as "publish 0.4.1" or "add this setting", covers each gate from where the initiative stands up to that outcome. Record it on each of those gates with the same `basis:`, and only once that gate's predicates pass.
+   - A yes never covers a gate past the outcome it named, a closing, or another initiative. Silence, "go on", or a yes to something else is not approval.
+   - A yes to "choose and go on" covers only what the question offered. Quote the question as well as the answer.
+   - To ask for an approval, name the gates it would cover, what their predicates showed or must show, and what passing them commits to.
 2. **Predicates are outside instruments.**
    - An `exit:` is a backquoted command whose result does not depend on the agent's word: a test suite, a build, the project's check, a released tag.
    - Never `true`, `echo`, or a command that only restates the registry.
@@ -187,7 +188,7 @@ How the check reads the registry:
    - what the predicates showed;
    - what passing commits to.
 
-   Then ask. Record `approved:` and `basis:` only on an explicit yes.
+   Then ask. Record `approved:` and `basis:` only on an explicit yes. If an earlier yes already covers this gate (rule 1), record that one instead of asking again, and quote it.
 
 4. Move `stage:` in the same change.
 
@@ -264,7 +265,7 @@ Version 1.1 has no PW.3; its tasks moved, for example PW.3.1 to PO.1.3.
 ## Anti-patterns
 
 - **Gate theater.** Predicates that cannot fail, such as `true` or `echo ok`, or predicates that check only that the registry exists.
-- **Self-approval.** An `approved:` the user did not give for that gate.
+- **Self-approval.** An `approved:` no yes covers: one the user did not give, or a yes stretched past the outcome it named.
 - **Invented history.** Retro gates dated to when the work happened, as if someone had approved then.
 - **Registry as tracker.** Tasks, estimates and assignees. The registry holds stages and their evidence; tickets live elsewhere.
 - **An initiative per pull request.** Ceremony for routine changes.

@@ -7,6 +7,8 @@ the version of the release.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-28
+
 ### Added
 
 - `model.json`, the lifecycle model:
@@ -20,7 +22,7 @@ the version of the release.
 - `scripts/lifecycle-check.mjs`, a dependency-free check of `LIFECYCLE.md` against the
   model, with `--run` to re-run the predicates of passed gates and `--json`.
 - `SKILL.md`, covering:
-  - the rules;
+  - the rules, including when one approval covers several gates of an initiative;
   - both tracks, rendered from the model and kept equal by a test;
   - the registry format;
   - procedures for starting, passing gates, closing and adopting in an existing
