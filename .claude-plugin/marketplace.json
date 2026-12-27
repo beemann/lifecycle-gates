@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-marketplace.json",
+  "name": "lifecycle-gates",
+  "description": "Lifecycle Gates: a product and development lifecycle with gates a person approves and a deterministic check.",
+  "owner": {
+    "name": "Beeman"
+  },
+  "plugins": [
+    {
+      "name": "lifecycle-gates",
+      "source": "./",
+      "description": "Run a project through PDLC and SDLC gates, as a Claude Code skill with a deterministic check.",
+      "category": "productivity"
+    }
+  ]
+}

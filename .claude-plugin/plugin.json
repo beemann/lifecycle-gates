@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "lifecycle-gates",
+  "displayName": "Lifecycle Gates",
+  "version": "0.1.0",
+  "description": "A product lifecycle (PDLC) and development lifecycle (SDLC) with gates a person approves and a deterministic check that keeps the record honest.",
+  "author": {
+    "name": "Beeman"
+  },
+  "homepage": "https://github.com/beemann/lifecycle-gates",
+  "repository": "https://github.com/beemann/lifecycle-gates",
+  "license": "MIT",
+  "keywords": ["sdlc", "pdlc", "lifecycle", "stage-gate", "process"],
+  "skills": ["./"]
+}

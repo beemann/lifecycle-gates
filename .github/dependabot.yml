@@ -1,0 +1,10 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "dev"
+    schedule:
+      interval: "weekly"
+    # A release younger than a week is where a hijacked publish lives.
+    cooldown:
+      default-days: 7

@@ -1,0 +1,3 @@
+# Normalise line endings. The check and its tests read text files and the predicates
+# run under sh; a CRLF checkout must not change what they see.
+* text=auto eol=lf

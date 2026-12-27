@@ -1,0 +1,50 @@
+# Lifecycle — lifecycle-gates
+
+This repository follows its own model. `node scripts/lifecycle-check.mjs --run` checks this
+file; the format and the rules are in [SKILL.md](SKILL.md).
+
+## Product: lifecycle-gates
+
+- tier: standard
+- stage: P2 Build
+- problem: projects built with coding agents move from idea to release without a recorded stage. Approval is implied rather than given, "done" is claimed before an outside instrument agrees, and launch and retirement are planned only once they are late.
+- users: developers and teams who build software with Claude Code and want a lifecycle the agent follows, and a check that holds the record to it. First, the author's own repositories.
+- evidence: in the author's repositories, a list of what a project owed silently lacked an item for seven weeks, and launch blockers (the licence, a stale README) surfaced only once publishing was planned.
+- scope: a lifecycle model (`model.json`), a registry format (`LIFECYCLE.md`), a deterministic check (`scripts/lifecycle-check.mjs`) and a skill that drives the agent through them (`SKILL.md`), shipped as a Claude Code plugin.
+- non-goals: a project-management tool (tickets, estimates, assignees); proof that an approval was given, which is the job of review; a CI service; a claim of SSDF or any other compliance.
+- success: within 30 days of the first release, at least two repositories run the check in their own `check` with exit 0, and at least one finding in them pointed at a real gap.
+
+### Gate P0 → P1
+
+- approved: 2026-12-27 beemann
+- basis: asked for a skill "by which all projects will be built", so that a project follows SDLC and PDLC rules (chat, 2026-12-27)
+
+### Gate P1 → P2
+
+- approved: 2026-12-27 beemann
+- basis: answered "ano i s enginem vše s nějvyšší logikou a precizností" (yes, the engine too, everything) to the request to review SKILL.md and model.json and approve the scope, the acceptance criteria and the design of the model (chat, 2026-12-27)
+
+## Initiative I-1: model, check and skill 0.1.0
+
+- stage: S4 Verify
+- acceptance: every finding code has a registry that raises it, and the healthy registries raise none
+- acceptance: a project with no registry, no product or an unusable shell exits 2, never 0
+- acceptance: the check needs nothing but Node 22+ or Bun, and passes on Linux, macOS and Windows
+- acceptance: SKILL.md renders the model's tables unchanged, and a test fails when they drift
+- acceptance: this file passes the check with its predicates run
+- decision: model.json is the design, with the reason for each rule in its `$comment` fields; SKILL.md carries the rules and procedures built on it
+
+### Gate S1 → S2
+
+- approved: 2026-12-27 beemann
+- basis: answered "ano i s enginem vše s nějvyšší logikou a precizností" (yes, the engine too, everything) to the request to review SKILL.md and model.json and approve the scope, the acceptance criteria and the design of the model (chat, 2026-12-27)
+
+### Gate S2 → S3
+
+- exit: `node --test tests/model.test.mjs` the model is complete and consistent, and SKILL.md renders it unchanged
+- approved: 2026-12-27 beemann
+- basis: answered "ano i s enginem vše s nějvyšší logikou a precizností" (yes, the engine too, everything) to the request to review SKILL.md and model.json and approve the scope, the acceptance criteria and the design of the model (chat, 2026-12-27)
+
+### Gate S3 → S4
+
+- exit: `node --test tests/*.test.mjs` the check and the model, with every finding code raised by its own registry

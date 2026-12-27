@@ -1,0 +1,15 @@
+{
+  "name": "lifecycle-gates",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A product and development lifecycle with gates a person approves and a deterministic check.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "lifecycle": "node scripts/lifecycle-check.mjs --run"
+  }
+}

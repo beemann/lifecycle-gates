@@ -1,0 +1,170 @@
+{
+  "$comment": "The lifecycle model: the single source of truth for stages, tiers and what each gate requires. SKILL.md renders the same table and a test keeps the two equal; lifecycle-check.mjs reads only this file.",
+  "version": "0.1.0",
+  "tiers": {
+    "lite": "Experiments, scripts and one-off tools. Few gates, no ceremony.",
+    "standard": "Products, applications and libraries that other people use.",
+    "critical": "Anything that guards security, safety, money or personal data."
+  },
+  "tracks": {
+    "product": {
+      "heading": "Product",
+      "cardinality": "one",
+      "stages": [
+        {
+          "id": "P0",
+          "name": "Discover",
+          "question": "Is there a real problem, for real users, worth solving?"
+        },
+        {
+          "id": "P1",
+          "name": "Define",
+          "question": "What exactly is in scope, what is not, and how will success be measured?"
+        },
+        {
+          "id": "P2",
+          "name": "Build",
+          "question": "Do the initiatives in scope meet their acceptance criteria?"
+        },
+        {
+          "id": "P3",
+          "name": "Launch",
+          "question": "Can someone else obtain, run, understand and get support for it?"
+        },
+        {
+          "id": "P4",
+          "name": "Grow",
+          "question": "Does the success metric move, and what does feedback ask for?"
+        },
+        {
+          "id": "P5",
+          "name": "Sunset",
+          "question": "Can users leave safely, with their data, and is it archived?"
+        }
+      ]
+    },
+    "initiative": {
+      "heading": "Initiative",
+      "cardinality": "many",
+      "stages": [
+        {
+          "id": "S1",
+          "name": "Requirements",
+          "question": "Are the acceptance criteria written and testable?"
+        },
+        {
+          "id": "S2",
+          "name": "Design",
+          "question": "Is the design recorded, with alternatives and risks?"
+        },
+        {
+          "id": "S3",
+          "name": "Implement",
+          "question": "Is the change built with its tests?"
+        },
+        {
+          "id": "S4",
+          "name": "Verify",
+          "question": "Does an outside instrument say it works and nothing healthy broke?"
+        },
+        {
+          "id": "S5",
+          "name": "Release",
+          "question": "Is it merged, versioned and recorded where users will look?"
+        },
+        {
+          "id": "S6",
+          "name": "Operate",
+          "question": "Is it watched, and is what it still owes written down where the project keeps debt?"
+        }
+      ]
+    }
+  },
+  "requires": {
+    "$comment": "Keys an entity must carry once it has passed the gate OUT of the named stage, per tier. A key listed for lite is required for every tier; standard adds to lite; critical adds to standard. An entity closed at the last stage of its track has left that stage too.",
+    "P0": {
+      "lite": ["problem"],
+      "standard": ["users", "evidence"],
+      "critical": []
+    },
+    "P1": {
+      "lite": ["scope", "success"],
+      "standard": ["non-goals"],
+      "critical": ["risks", "threat-model"]
+    },
+    "P2": {
+      "lite": ["verify"],
+      "standard": ["mvp"],
+      "critical": []
+    },
+    "P3": {
+      "lite": [],
+      "standard": ["release", "docs", "licence", "support", "sunset-trigger"],
+      "critical": ["security-contact"]
+    },
+    "P4": {
+      "lite": ["reason"],
+      "standard": [],
+      "critical": []
+    },
+    "P5": {
+      "lite": [],
+      "standard": ["deprecation", "migration", "data", "archive"],
+      "critical": []
+    },
+    "S1": {
+      "lite": ["acceptance"],
+      "standard": [],
+      "critical": []
+    },
+    "S2": {
+      "lite": [],
+      "standard": ["decision"],
+      "critical": ["threat-model"]
+    },
+    "S3": {
+      "lite": [],
+      "standard": [],
+      "critical": []
+    },
+    "S4": {
+      "lite": ["verify"],
+      "standard": [],
+      "critical": ["falsifier"]
+    },
+    "S5": {
+      "lite": [],
+      "standard": ["release"],
+      "critical": []
+    },
+    "S6": {
+      "lite": [],
+      "standard": [],
+      "critical": []
+    }
+  },
+  "gate": {
+    "$comment": "Every passed gate carries at least min-exit exit predicates (backquoted commands) for the entity's tier, except the gates listed in exit-optional: there a person decides on evidence no command can read (the problem, the scope, whether to sunset, what to build), and a forced predicate would be theater. A gate needs an `approved:` line, written from a human's explicit approval, when the entity's tier is at or above approval-from for the stage it leaves: people decide every product gate, what to build (S1), its architecture (S2) and whether it ships (S4); the mechanical gates (S3, S5) lean on their predicates below the critical tier. Closing an entity always needs a person (see closing).",
+    "min-exit": {
+      "lite": 0,
+      "standard": 1,
+      "critical": 1
+    },
+    "exit-optional": ["P0", "P1", "P4", "S1"],
+    "approval-from": {
+      "P0": "lite",
+      "P1": "lite",
+      "P2": "lite",
+      "P3": "lite",
+      "P4": "lite",
+      "S1": "lite",
+      "S2": "standard",
+      "S3": "critical",
+      "S4": "lite",
+      "S5": "critical"
+    }
+  },
+  "closing": {
+    "$comment": "An entity carrying `closed: YYYY-MM-DD <who> <reason>` has stopped where it stands: killed at a gate, or finished at the last stage of its track. Closing is a human decision, recorded like an approval. Closed at the last stage, it must carry that stage's keys as well; a closed entity's predicates are not run, since its conditions are history."
+  }
+}
