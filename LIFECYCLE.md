@@ -59,4 +59,5 @@ file; the format and the rules are in [SKILL.md](SKILL.md).
 
 ### Gate S5 → S6
 
-- exit: `node -e "fetch('https://api.github.com/repos/beemann/lifecycle-gates/git/ref/tags/v0.1.0').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"` the released tag exists
+- exit: `node -e "fetch('https://api.github.com/repos/beemann/lifecycle-gates/git/ref/tags/v0.1.0').then((r) => { process.exitCode = r.ok ? 0 : 1 }, () => { process.exitCode = 1 })"` the released tag exists
+- note: the predicate sets `process.exitCode` rather than calling `process.exit()`. Exiting while the request's socket is still closing aborts Node on Windows (a libuv assertion in `src\win\async.c`, exit 127 in bash).
