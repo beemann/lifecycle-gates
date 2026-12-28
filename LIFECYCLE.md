@@ -6,7 +6,7 @@ file; the format and the rules are in [SKILL.md](SKILL.md).
 ## Product: lifecycle-gates
 
 - tier: standard
-- stage: P3 Launch
+- stage: P4 Grow
 - problem: projects built with coding agents move from idea to release without a recorded stage. Approval is implied rather than given, "done" is claimed before an outside instrument agrees, and launch and retirement are planned only once they are late.
 - users: developers and teams who build software with Claude Code and want a lifecycle the agent follows, and a check that holds the record to it. First, the author's own repositories.
 - evidence: in the author's repositories, a list of what a project owed silently lacked an item for seven weeks, and launch blockers (the licence, a stale README) surfaced only once publishing was planned.
@@ -18,9 +18,9 @@ file; the format and the rules are in [SKILL.md](SKILL.md).
 - release: `v0.1.0`, an annotated tag on `1b462a7`, and a GitHub release with the 0.1.0 changelog and the install snippet.
 - docs: `README.md` (what it is, how to install it, the check, what it does not do, where to get support) and `SKILL.md` (the model, the registry format and the procedures).
 - licence: MIT, in `LICENSE` and in both manifests; GitHub detects it as MIT.
-- support: GitHub issues on `beemann/lifecycle-gates`, named in the README. A security report opens an issue without the details and gets a private channel.
+- support: GitHub issues on `beemann/lifecycle-gates`, named in the README. A security report goes through GitHub's private vulnerability reporting, enabled on the repository on 2026-12-28.
 - sunset-trigger: Claude Code drops support for plugins or skills, or for six months no repository other than this one runs the check in its own `check`.
-- note: `support` and `sunset-trigger` are the agent's proposals, accepted with "pokračuj" (chat, 2026-12-28). Leaving P3 still needs a yes to the gate P3 → P4.
+- note: `support` and `sunset-trigger` are the agent's proposals, accepted with "pokračuj" (chat, 2026-12-28).
 
 ### Gate P0 → P1
 
@@ -37,6 +37,13 @@ file; the format and the rules are in [SKILL.md](SKILL.md).
 - exit: `node --test tests/*.test.mjs` the initiative in scope still meets its acceptance criteria
 - approved: 2026-12-28 beemann
 - basis: answered "ano P2-P3" (yes, P2 to P3) to the request to pass the product from Build to Launch, which set out the stage's question, what the gate showed (I-1 meets its five acceptance criteria and is at S6 Operate) and what Launch owes before the product leaves it: a release, docs, a licence, a support channel and a sunset trigger (chat, 2026-12-28)
+
+### Gate P3 → P4
+
+- exit: `test "$(git ls-remote https://github.com/beemann/lifecycle-gates "refs/tags/v0.1.0^{}" | cut -f1)" = 1b462a7cc08494c5576686ae9886035d68d3fef6` someone else can obtain the release: the public tag points at the commit CI passed on
+- exit: `node scripts/lifecycle-check.mjs --registry templates/LIFECYCLE.md` and run it: the registry a new project starts from passes the check
+- approved: 2026-12-28 beemann
+- basis: answered "ano" to a message that offered two things: "Brána P3 → P4 u pluginu: stačí napsat „ano P3-P4“ a zapíšu ji." (the gate P3 → P4 of the plugin) and turning on private vulnerability reporting on the three public repositories. An earlier report in the same chat set out what passing commits to: P4 Grow measures the success metric by 2027-01-27 (chat, 2026-12-28)
 
 ## Initiative I-1: model, check and skill 0.1.0
 
