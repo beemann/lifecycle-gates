@@ -6,13 +6,15 @@ file; the format and the rules are in [SKILL.md](SKILL.md).
 ## Product: lifecycle-gates
 
 - tier: standard
-- stage: P2 Build
+- stage: P3 Launch
 - problem: projects built with coding agents move from idea to release without a recorded stage. Approval is implied rather than given, "done" is claimed before an outside instrument agrees, and launch and retirement are planned only once they are late.
 - users: developers and teams who build software with Claude Code and want a lifecycle the agent follows, and a check that holds the record to it. First, the author's own repositories.
 - evidence: in the author's repositories, a list of what a project owed silently lacked an item for seven weeks, and launch blockers (the licence, a stale README) surfaced only once publishing was planned.
 - scope: a lifecycle model (`model.json`), a registry format (`LIFECYCLE.md`), a deterministic check (`scripts/lifecycle-check.mjs`) and a skill that drives the agent through them (`SKILL.md`), shipped as a Claude Code plugin.
 - non-goals: a project-management tool (tickets, estimates, assignees); proof that an approval was given, which is the job of review; a CI service; a claim of SSDF or any other compliance.
 - success: within 30 days of the first release, at least two repositories run the check in their own `check` with exit 0, and at least one finding in them pointed at a real gap.
+- verify: I-1, the only initiative in scope, meets its five acceptance criteria and is at S6 Operate. Its tests pass on Node 22 and 24 on Linux, macOS and Windows, in CI run 52189613329 on the commit tagged `v0.1.0`.
+- mvp: `v0.1.0`, the scope above in full: the model, the registry format, the deterministic check and the skill, as one Claude Code plugin. Nothing in scope was cut to ship it.
 
 ### Gate P0 → P1
 
@@ -23,6 +25,12 @@ file; the format and the rules are in [SKILL.md](SKILL.md).
 
 - approved: 2026-12-27 beemann
 - basis: answered "ano i s enginem vše s nějvyšší logikou a precizností" (yes, the engine too, everything) to the request to review SKILL.md and model.json and approve the scope, the acceptance criteria and the design of the model (chat, 2026-12-27)
+
+### Gate P2 → P3
+
+- exit: `node --test tests/*.test.mjs` the initiative in scope still meets its acceptance criteria
+- approved: 2026-12-28 beemann
+- basis: answered "ano P2-P3" (yes, P2 to P3) to the request to pass the product from Build to Launch, which set out the stage's question, what the gate showed (I-1 meets its five acceptance criteria and is at S6 Operate) and what Launch owes before the product leaves it: a release, docs, a licence, a support channel and a sunset trigger (chat, 2026-12-28)
 
 ## Initiative I-1: model, check and skill 0.1.0
 
