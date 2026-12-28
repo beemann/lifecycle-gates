@@ -67,5 +67,5 @@ file; the format and the rules are in [SKILL.md](SKILL.md).
 
 ### Gate S5 → S6
 
-- exit: `node -e "fetch('https://api.github.com/repos/beemann/lifecycle-gates/git/ref/tags/v0.1.0').then((r) => { process.exitCode = r.ok ? 0 : 1 }, () => { process.exitCode = 1 })"` the released tag exists
-- note: the predicate sets `process.exitCode` rather than calling `process.exit()`. Exiting while the request's socket is still closing aborts Node on Windows (a libuv assertion in `src\win\async.c`, exit 127 in bash).
+- exit: `test "$(git ls-remote https://github.com/beemann/lifecycle-gates "refs/tags/v0.1.0^{}" | cut -f1)" = 1b462a7cc08494c5576686ae9886035d68d3fef6` the public tag points at the commit CI passed on
+- note: the predicate asks git, not the REST API. A fetch to `api.github.com` failed on a macOS runner while the tag existed (CI run 52253433421, attempt 3), and the REST API limits unauthenticated requests per IP, which runners share. The fetch before it called `process.exit()` in its callback, which aborts Node on Windows (a libuv assertion in `src\win\async.c`, exit 127 in bash).
