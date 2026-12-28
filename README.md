@@ -99,6 +99,13 @@ node scripts/lifecycle-check.mjs --run           # this repository's own LIFECYC
 
 This repository follows its own lifecycle: see [LIFECYCLE.md](LIFECYCLE.md).
 
+## Support
+
+Questions, bugs and proposals go to
+[GitHub issues](https://github.com/beemann/lifecycle-gates/issues). For a security
+problem, open an issue that says only that you have one, without the details, and a
+private channel will be set up.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).

@@ -15,6 +15,12 @@ file; the format and the rules are in [SKILL.md](SKILL.md).
 - success: within 30 days of the first release, at least two repositories run the check in their own `check` with exit 0, and at least one finding in them pointed at a real gap.
 - verify: I-1, the only initiative in scope, meets its five acceptance criteria and is at S6 Operate. Its tests pass on Node 22 and 24 on Linux, macOS and Windows, in CI run 52189613329 on the commit tagged `v0.1.0`.
 - mvp: `v0.1.0`, the scope above in full: the model, the registry format, the deterministic check and the skill, as one Claude Code plugin. Nothing in scope was cut to ship it.
+- release: `v0.1.0`, an annotated tag on `1b462a7`, and a GitHub release with the 0.1.0 changelog and the install snippet.
+- docs: `README.md` (what it is, how to install it, the check, what it does not do, where to get support) and `SKILL.md` (the model, the registry format and the procedures).
+- licence: MIT, in `LICENSE` and in both manifests; GitHub detects it as MIT.
+- support: GitHub issues on `beemann/lifecycle-gates`, named in the README. A security report opens an issue without the details and gets a private channel.
+- sunset-trigger: Claude Code drops support for plugins or skills, or for six months no repository other than this one runs the check in its own `check`.
+- note: `support` and `sunset-trigger` are the agent's proposals, accepted with "pokračuj" (chat, 2026-12-28). Leaving P3 still needs a yes to the gate P3 → P4.
 
 ### Gate P0 → P1
 
